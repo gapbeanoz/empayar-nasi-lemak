@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1795794803|8775068';
+const CACHE_VERSION = '1795884945|9393277';
 /** @type {string} */
 const CACHE_PREFIX = 'Empayar Nasi Lem-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
