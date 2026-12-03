@@ -28,7 +28,7 @@ self.addEventListener('activate', (event) => {
 	event.waitUntil(caches.keys().then(
 		function (keys) {
 			// Remove old caches.
-			return Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map((key) => caches.delete(key)));
+			const lama = keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME); return Promise.all(lama.map((key) => caches.delete(key))).then(() => { if (lama.length) { return self.clients.claim().then(() => self.clients.matchAll({ type: "window" })).then((all) => all.forEach((c) => c.navigate(c.url))); } });
 		}
 	).then(function () {
 		// Enable navigation preload if available.
